@@ -1,0 +1,325 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasAdminRole() {
+      return signedIn() && userDoc().data.role == 'admin';
+    }
+
+    function isStaff() {
+      let u = userDoc().data;
+      return signedIn()
+        && (
+          u.staff == true
+          || u.staff == 'true'
+          || u.staff == 1
+        );
+    }
+
+    function adminConfigOnlyNewDropPauseInFeaturesChanged() {
+      let before = resource.data.get('features', {});
+      let after = request.resource.data.get('features', {});
+      return before.diff(after).affectedKeys().hasOnly(['newDropRequestsPaused', 'welcomeOfferEnabled', 'connectPayoutsEnabled']);
+    }
+
+    function isAdminOrStaff() {
+      return hasAdminRole() || isStaff();
+    }
+
+    function isAssignedCourierForOrder() {
+      return signedIn()
+        && resource.data.assignedCourierId is string
+        && (
+          resource.data.assignedCourierId == request.auth.uid
+          || (
+            exists(/databases/$(database)/documents/couriers/$(resource.data.assignedCourierId))
+            && get(/databases/$(database)/documents/couriers/$(resource.data.assignedCourierId)).data.userId
+              == request.auth.uid
+          )
+        );
+    }
+
+    function ownsCourierDoc(courierDocId) {
+      return isAdminOrStaff()
+        || (signedIn() && courierDocId == request.auth.uid)
+        || (signedIn() && get(/databases/$(database)/documents/couriers/$(courierDocId)).data.userId == request.auth.uid);
+    }
+
+    function ownsUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userDevUnchanged() {
+      let before = resource.data.keys().hasAny(['dev']) && resource.data.dev == true;
+      let after = request.resource.data.keys().hasAny(['dev']) && request.resource.data.dev == true;
+      return before == after;
+    }
+
+    function userSensitiveFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'staff',
+        'loyalty',
+        'welcomeFreeDropClaimed',
+        'welcomeOfferInProgress',
+        'welcomeOfferStaffResetActive',
+        'runnerBanned',
+        'runnerBannedAt',
+        'accountState',
+        'dropPlacementCooldown'
+      ]);
+    }
+
+    // Staff can approve runners but cannot hand out staff, dev or admin access.
+    function staffUserUpdateAllowed() {
+      return isStaff()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['staff', 'dev'])
+        && (request.resource.data.role == resource.data.role
+          || (resource.data.role != 'admin' && request.resource.data.role in ['user', 'courier']));
+    }
+
+    match /users/{uid} {
+      allow read: if ownsUser(uid) || isAdminOrStaff();
+      allow create: if ownsUser(uid)
+        && request.resource.data.role == 'user'
+        && request.resource.data.uid == uid
+        && request.resource.data.get('accountState', 'active') == 'active'
+        && request.resource.data.keys().hasOnly([
+          'uid', 'phoneE164', 'firstName', 'lastName', 'displayName',
+          'role', 'accountState', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if ownsUser(uid)
+        && request.resource.data.role == resource.data.role
+        && userDevUnchanged()
+        && userSensitiveFieldsUnchanged();
+      allow update: if hasAdminRole() || staffUserUpdateAllowed();
+
+      match /addresses/{addressId} {
+        allow read, write: if ownsUser(uid);
+      }
+
+      match /runner/application {
+        allow read: if ownsUser(uid) || isAdminOrStaff();
+
+        allow create: if ownsUser(uid)
+          && request.resource.data.get('status', null) == 'draft'
+          && request.resource.data.get('reapplyAllowed', null) == null;
+
+        allow update: if ownsUser(uid)
+          && request.resource.data.get('reapplyAllowed', null) != true
+          && (
+            request.resource.data.get('status', null) == resource.data.get('status', null)
+            || (resource.data.get('status', null) == 'draft'
+                && request.resource.data.get('status', null) == 'pending_review')
+            || (resource.data.get('status', null) == 'rejected'
+                && request.resource.data.get('status', null) == 'draft'
+                && resource.data.get('reapplyAllowed', false) == true)
+            || (resource.data.get('status', null) == 'withdrawn'
+                && request.resource.data.get('status', null) == 'draft')
+          );
+
+        allow write: if isAdminOrStaff();
+      }
+
+      match /runner/connectDraft {
+        allow read: if ownsUser(uid) || isAdminOrStaff();
+        allow create, update: if ownsUser(uid)
+          && request.resource.data.keys().hasOnly([
+            'firstName', 'lastName', 'addressCity', 'addressState', 'payoutMethod', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      match /orders/{orderId} {
+        allow read: if ownsUser(uid) || isAdminOrStaff() || isAssignedCourierForOrder();
+        allow write: if false;
+      }
+
+      match /loyaltyTransactions/{txId} {
+        allow read: if ownsUser(uid) || isAdminOrStaff();
+        allow write: if false;
+      }
+
+      match /loyaltyAccruals/{orderId} {
+        allow read: if isAdminOrStaff();
+        allow write: if false;
+      }
+
+      match /anonymous/{docId} {
+        allow read, create, update: if ownsUser(uid) && docId == 'guest';
+        allow delete: if ownsUser(uid) && docId == 'guest';
+      }
+    }
+
+    match /{path=**}/orders/{orderId} {
+      allow read: if isAdminOrStaff()
+        || (signedIn() && resource.data.userId == request.auth.uid)
+        || isAssignedCourierForOrder();
+      allow write: if false;
+    }
+
+    match /orderSessions/{id} {
+      allow read: if signedIn() && (resource.data.userId == request.auth.uid || isAdminOrStaff());
+      allow write: if false;
+    }
+
+    match /orderEvents/{id} {
+      allow read: if isAdminOrStaff()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /rawMessages/{id} {
+      allow read: if isAdminOrStaff();
+      allow write: if false;
+    }
+
+    match /twilioNumbers/{id} {
+      allow read: if isAdminOrStaff();
+      allow write: if false;
+    }
+
+    match /couriers/{courierDocId} {
+      allow read: if isAdminOrStaff()
+        || (signedIn() && resource.data.userId == request.auth.uid)
+        || (signedIn() && courierDocId == request.auth.uid);
+      allow write: if false;
+
+      match /payoutQueue/{orderId} {
+        allow read: if ownsCourierDoc(courierDocId);
+        allow write: if false;
+      }
+
+      match /runnerPayoutRequests/{requestId} {
+        allow read: if ownsCourierDoc(courierDocId);
+        allow write: if false;
+      }
+
+      match /deliveryEarningsAccruals/{orderId} {
+        allow read: if ownsCourierDoc(courierDocId);
+        allow write: if false;
+      }
+
+      match /stripePayoutEvents/{payoutId} {
+        allow read: if ownsCourierDoc(courierDocId);
+        allow write: if false;
+      }
+    }
+
+    match /assignments/{id} {
+      allow read: if isAdminOrStaff()
+        || (signedIn() && resource.data.courierId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /couriers/{courierDocId}/intercepted-check-responses/{docId} {
+      allow read: if ownsCourierDoc(courierDocId);
+      allow write: if false;
+    }
+
+    match /couriers/{courierDocId}/canceled-runs/{docId} {
+      allow read: if ownsCourierDoc(courierDocId);
+      allow write: if false;
+    }
+
+    match /couriers/{courierDocId}/runner-strikes/{docId} {
+      allow read: if ownsCourierDoc(courierDocId);
+      allow write: if false;
+    }
+
+    match /adminSettings/{id} {
+      allow read: if isAdminOrStaff();
+      allow write: if false;
+      allow create: if isAdminOrStaff()
+        && id == 'config'
+        && request.resource.data.keys().hasOnly(['features', 'updatedAt'])
+        && request.resource.data.features.keys().hasOnly(['newDropRequestsPaused', 'welcomeOfferEnabled', 'connectPayoutsEnabled']);
+      allow update: if isAdminOrStaff()
+        && id == 'config'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['features', 'updatedAt'])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['features'])
+          || adminConfigOnlyNewDropPauseInFeaturesChanged()
+        );
+    }
+
+    match /staffIssues/{docId} {
+      allow read: if isAdminOrStaff();
+      allow update: if isAdminOrStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolvedAt']);
+      allow create, delete: if false;
+    }
+
+    match /whatsNew/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdminOrStaff();
+    }
+
+    match /engagementCampaigns/{docId} {
+      allow read: if isAdminOrStaff();
+      allow write: if false;
+    }
+
+    match /requestedCampuses/{campusId} {
+      allow read: if isAdminOrStaff();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['title', 'updatedAt']);
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updatedAt']);
+
+      match /interestedUsers/{uid} {
+        allow read: if isAdminOrStaff() || ownsUser(uid);
+        allow create: if ownsUser(uid)
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == uid;
+        allow update, delete: if false;
+      }
+    }
+
+    match /publicCampusInterestSubmissions/{docId} {
+      allow read: if isAdminOrStaff();
+      allow write: if false;
+    }
+
+    match /publicFormRateLimits/{docId} {
+      allow read, write: if false;
+    }
+
+    match /campuses/{campusId} {
+      allow read: if signedIn();
+      allow write: if isAdminOrStaff();
+
+      match /buildings/{buildingId} {
+        allow read: if signedIn();
+        allow write: if isAdminOrStaff();
+      }
+
+      match /accessEdges/{edgeId} {
+        allow read: if signedIn();
+        allow write: if isAdminOrStaff();
+      }
+
+      match /graphLayout/{docId} {
+        allow read: if signedIn();
+        allow write: if isAdminOrStaff();
+      }
+
+      match /graphLabels/{labelId} {
+        allow read: if signedIn();
+        allow write: if isAdminOrStaff();
+      }
+
+      match /aroundCampus/{docId} {
+        allow read: if signedIn();
+        allow write: if isAdminOrStaff();
+      }
+    }
+  }
+}

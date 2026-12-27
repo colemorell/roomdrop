@@ -1,0 +1,27 @@
+{
+  "name": "roomdrop-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc && mkdir -p lib/email-templates && cp -f src/email-templates/*.html lib/email-templates/",
+    "secrets:set": "bash scripts/sync-functions-secrets.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@roomdrop/shared": "file:./vendor/shared",
+    "firebase-admin": "^13.7.0",
+    "firebase-functions": "^7.2.3",
+    "handlebars": "^4.7.8",
+    "resend": "^4.0.0",
+    "stripe": "^17.7.0",
+    "twilio": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

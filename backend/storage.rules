@@ -1,0 +1,41 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isStaff() {
+      return signedIn()
+        && (request.auth.token.role == 'admin' || request.auth.token.staff == true);
+    }
+
+    function isImageUpload() {
+      return request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /users/{uid}/runner/{allPaths=**} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && isImageUpload();
+    }
+
+    match /users/{uid}/profile.jpg {
+      allow read: if signedIn();
+      allow delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && isImageUpload();
+    }
+
+    match /announcements/{allPaths=**} {
+      allow read: if signedIn();
+      allow delete: if isStaff();
+      allow create, update: if isStaff() && isImageUpload();
+    }
+
+    match /aroundCampus/{allPaths=**} {
+      allow read: if signedIn();
+      allow delete: if isStaff();
+      allow create, update: if isStaff() && isImageUpload();
+    }
+  }
+}

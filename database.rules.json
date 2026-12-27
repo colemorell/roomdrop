@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "orderChats": {
+      "$orderId": {
+        "meta": {
+          ".read": "auth != null && (data.child('customerUid').val() === auth.uid || data.child('courierUid').val() === auth.uid)",
+          ".write": false
+        },
+        "messages": {
+          ".read": "auth != null && (root.child('orderChats').child($orderId).child('meta').child('customerUid').val() === auth.uid || root.child('orderChats').child($orderId).child('meta').child('courierUid').val() === auth.uid)",
+          "$msgId": {
+            ".write": "!data.exists() && auth != null && newData.child('senderUid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 2000 && newData.child('createdAt').isNumber() && ((root.child('orderChats').child($orderId).child('meta').child('customerUid').val() === auth.uid) || (root.child('orderChats').child($orderId).child('meta').child('courierUid').val() === auth.uid))"
+          }
+        }
+      }
+    },
+    "courierOrderLocations": {
+      "$orderId": {
+        "meta": {
+          ".read": "auth != null && (data.child('customerUid').val() === auth.uid || data.child('courierUid').val() === auth.uid)",
+          ".write": false
+        },
+        "location": {
+          ".read": "auth != null && (root.child('courierOrderLocations').child($orderId).child('meta').child('customerUid').val() === auth.uid || root.child('courierOrderLocations').child($orderId).child('meta').child('courierUid').val() === auth.uid)",
+          ".write": "auth != null && newData.hasChildren(['lat','lng','updatedAt']) && root.child('courierOrderLocations').child($orderId).child('meta').child('courierUid').val() === auth.uid && newData.child('lat').isNumber() && newData.child('lng').isNumber() && newData.child('updatedAt').isNumber()"
+        }
+      }
+    }
+  }
+}

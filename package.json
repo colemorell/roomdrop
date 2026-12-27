@@ -1,0 +1,30 @@
+{
+  "name": "roomdrop",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "dashboard",
+    "order"
+  ],
+  "scripts": {
+    "build": "npm run build:shared && npm run build -w roomdrop-backend && npm run build -w roomdrop-dashboard && npm run build -w roomdrop-order",
+    "build:shared": "npm run build -w @roomdrop/shared",
+    "dev:dashboard": "npm run dev -w roomdrop-dashboard",
+    "dev:order": "npm run dev -w roomdrop-order",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "functions:predeploy": "node scripts/sync-shared.cjs",
+    "functions:secrets:set": "bash backend/scripts/sync-functions-secrets.sh",
+    "postinstall": "node scripts/sync-shared.cjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

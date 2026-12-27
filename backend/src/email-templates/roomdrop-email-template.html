@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>{{subject}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!--[if mso]>
+  <style>
+    body, table, td {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+  </style>
+  <![endif]-->
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f4;" bgcolor="#f4f4f4">
+
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all; font-size:1px; color:#f4f4f4;">
+    {{preheader}}
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f4;" bgcolor="#f4f4f4">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07);" bgcolor="#ffffff">
+
+          <tr>
+            <td style="background-color:#ffffff; padding:28px 36px 24px 36px; border-bottom:1px solid #f0f0f0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="vertical-align:middle;">
+                    <img src="https://roomdrop.example.com/roomdrop-logo.png"
+                         alt="RoomDrop"
+                         width="140"
+                         height="auto"
+                         style="display:block; border:0; outline:none; text-decoration:none; max-width:140px; -ms-interpolation-mode:bicubic;">
+                  </td>
+                  {{#if headerBadge}}
+                  <td align="right" style="vertical-align:middle;">
+                    <span style="display:inline-block; background-color:#fff0f0; color:#e10000; font-family:'DM Sans', Arial, sans-serif; font-size:12px; font-weight:600; letter-spacing:0.5px; padding:5px 12px; border-radius:999px; text-transform:uppercase;">
+                      {{headerBadge}}
+                    </span>
+                  </td>
+                  {{/if}}
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:40px 36px 32px 36px; font-family:'DM Sans', Arial, Helvetica, sans-serif;">
+
+              {{#if eyebrow}}
+              <p style="margin:0 0 14px 0; font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#e10000;">
+                {{eyebrow}}
+              </p>
+              {{/if}}
+
+              <h1 style="margin:0 0 14px 0; font-size:30px; line-height:38px; font-weight:700; color:#111111; letter-spacing:-0.5px;">
+                {{title}}
+              </h1>
+
+              {{#if subtitle}}
+              <p style="margin:0 0 32px 0; font-size:17px; line-height:28px; color:#555555; font-weight:400;">
+                {{subtitle}}
+              </p>
+              {{/if}}
+
+              {{#if button}}
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:40px;">
+                <tr>
+                  <td align="left">
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+                      href="{{button.url}}"
+                      style="height:50px; v-text-anchor:middle; width:200px;"
+                      arcsize="50%" fillcolor="#e10000" strokecolor="#e10000">
+                      <w:anchorlock/>
+                      <center style="color:#ffffff; font-size:16px; font-weight:700; font-family:Arial,sans-serif;">
+                        {{button.text}}
+                      </center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <a href="{{button.url}}"
+                       style="display:inline-block; background-color:#e10000; color:#ffffff;
+                              padding:15px 32px; font-size:16px; font-weight:700;
+                              text-decoration:none; border-radius:999px;
+                              font-family:'DM Sans', Arial, Helvetica, sans-serif;
+                              letter-spacing:0.2px; line-height:1;">
+                      {{button.text}}
+                    </a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+              {{/if}}
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 36px;">
+              <div style="height:1px; background-color:#f0f0f0; font-size:0; line-height:0;">&nbsp;</div>
+            </td>
+          </tr>
+
+          {{#each sections}}
+          <tr>
+            <td style="padding:32px 36px 0 36px; font-family:'DM Sans', Arial, Helvetica, sans-serif;">
+
+              {{#if this.badge}}
+              <p style="margin:0 0 10px 0;">
+                <span style="display:inline-block; background-color:#fff0f0; color:#e10000; font-size:11px; font-weight:700; letter-spacing:0.6px; padding:4px 10px; border-radius:999px; text-transform:uppercase;">
+                  {{this.badge}}
+                </span>
+              </p>
+              {{/if}}
+
+              <h2 style="margin:0 0 10px 0; font-size:19px; line-height:26px; font-weight:700; color:#111111; letter-spacing:-0.2px;">
+                {{this.title}}
+              </h2>
+
+              <p style="margin:0 0 8px 0; font-size:15px; line-height:25px; color:#555555;">
+                {{{this.body}}}
+              </p>
+
+              {{#if this.link}}
+              <p style="margin:12px 0 0 0;">
+                <a href="{{this.link.url}}" style="color:#e10000; font-size:15px; font-weight:600; text-decoration:none; font-family:'DM Sans', Arial, sans-serif;">
+                  {{this.link.text}} →
+                </a>
+              </p>
+              {{/if}}
+
+            </td>
+          </tr>
+          {{/each}}
+
+          <tr>
+            <td style="height:40px; font-size:0; line-height:0;">&nbsp;</td>
+          </tr>
+
+          {{#if secondaryButton}}
+          <tr>
+            <td style="padding:0 36px 40px 36px; font-family:'DM Sans', Arial, Helvetica, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td>
+                    <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+                      href="{{secondaryButton.url}}"
+                      style="height:46px; v-text-anchor:middle; width:200px;"
+                      arcsize="50%" fillcolor="#ffffff" strokecolor="#e10000">
+                      <w:anchorlock/>
+                      <center style="color:#e10000; font-size:15px; font-weight:700; font-family:Arial,sans-serif;">
+                        {{secondaryButton.text}}
+                      </center>
+                    </v:roundrect>
+                    <![endif]-->
+                    <!--[if !mso]><!-->
+                    <a href="{{secondaryButton.url}}"
+                       style="display:inline-block; background-color:#ffffff; color:#e10000;
+                              padding:13px 30px; font-size:15px; font-weight:700;
+                              text-decoration:none; border-radius:999px;
+                              font-family:'DM Sans', Arial, Helvetica, sans-serif;
+                              border:2px solid #e10000; letter-spacing:0.2px; line-height:1;">
+                      {{secondaryButton.text}}
+                    </a>
+                    <!--<![endif]-->
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {{/if}}
+
+          <tr>
+            <td style="background-color:#f9f9f9; border-top:1px solid #f0f0f0; padding:24px 36px; border-radius:0 0 16px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:'DM Sans', Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#999999;">
+                    <a href="https://roomdrop.example.com" style="color:#999999; text-decoration:none; font-weight:500;">roomdrop.example.com</a>
+                    <span style="padding:0 8px; color:#dddddd;">•</span>
+                    <a href="https://roomdrop.example.com/legal/privacy-policy" style="color:#999999; text-decoration:none; font-weight:500;">Privacy</a>
+                    <span style="padding:0 8px; color:#dddddd;">•</span>
+                    <a href="https://roomdrop.example.com/legal/terms-of-service" style="color:#999999; text-decoration:none; font-weight:500;">Terms</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding-top:10px; font-family:'DM Sans', Arial, Helvetica, sans-serif; font-size:12px; color:#bbbbbb;">
+                    © {{year}} RoomDrop. All rights reserved.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

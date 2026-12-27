@@ -1,0 +1,678 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3FC381A62F5FB81A00D6BDBA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381A52F5FB81A00D6BDBA /* FirebaseAuth */; };
+		3FC381A82F5FB81A00D6BDBA /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381A72F5FB81A00D6BDBA /* FirebaseCore */; };
+		3FC381AC2F5FB81A00D6BDBA /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381AB2F5FB81A00D6BDBA /* FirebaseFirestore */; };
+		3FC381AE2F5FB81A00D6BDBA /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381AD2F5FB81A00D6BDBA /* FirebaseFunctions */; };
+		3FC381B02F5FB81A00D6BDBA /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381AF2F5FB81A00D6BDBA /* FirebaseStorage */; };
+		3FC381B12F5FB81A00D6BDBA /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381B22F5FB81A00D6BDBA /* FirebaseMessaging */; };
+		3FC381B52F5FB81A00D6BDBA /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381B62F5FB81A00D6BDBA /* FirebaseDatabase */; };
+		3FC381DA2F5F980800D6BDBA /* HandoffLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3FC381D32F5F980800D6BDBA /* HandoffLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3FC381DF2F5F980800D6BDBA /* RoomDropLiveActivityKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381D12F5F980800D6BDBA /* RoomDropLiveActivityKit */; };
+		3FC381E02F5F980800D6BDBA /* RoomDropLiveActivityKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC381D22F5F980800D6BDBA /* RoomDropLiveActivityKit */; };
+		3FC382902F63000000D6BDBA /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC382922F63000000D6BDBA /* Lottie */; };
+		3FC383122F64000000D6BDBA /* StripeApplePay in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC383112F64000000D6BDBA /* StripeApplePay */; };
+		3FC383132F64000000D6BDBA /* StripePayments in Frameworks */ = {isa = PBXBuildFile; productRef = 3FC383142F64000000D6BDBA /* StripePayments */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3FC381DC2F5F980800D6BDBA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FC3818C2F5F980700D6BDBA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3FC381D52F5F980800D6BDBA;
+			remoteInfo = HandoffLiveActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3FC381D92F5F980800D6BDBA /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3FC381DA2F5F980800D6BDBA /* HandoffLiveActivity.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3FC381942F5F980700D6BDBA /* RoomDrop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoomDrop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FC381D32F5F980800D6BDBA /* HandoffLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HandoffLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3FC381962F5F980700D6BDBA /* RoomDrop */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RoomDrop;
+			sourceTree = "<group>";
+		};
+		3FC381D42F5F980800D6BDBA /* RoomDropHandoffLiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RoomDropHandoffLiveActivity;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3FC381912F5F980700D6BDBA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FC381AC2F5FB81A00D6BDBA /* FirebaseFirestore in Frameworks */,
+				3FC381AE2F5FB81A00D6BDBA /* FirebaseFunctions in Frameworks */,
+				3FC381A82F5FB81A00D6BDBA /* FirebaseCore in Frameworks */,
+				3FC381A62F5FB81A00D6BDBA /* FirebaseAuth in Frameworks */,
+				3FC381B02F5FB81A00D6BDBA /* FirebaseStorage in Frameworks */,
+				3FC381B12F5FB81A00D6BDBA /* FirebaseMessaging in Frameworks */,
+				3FC381B52F5FB81A00D6BDBA /* FirebaseDatabase in Frameworks */,
+				3FC382902F63000000D6BDBA /* Lottie in Frameworks */,
+				3FC383122F64000000D6BDBA /* StripeApplePay in Frameworks */,
+				3FC383132F64000000D6BDBA /* StripePayments in Frameworks */,
+				3FC381DF2F5F980800D6BDBA /* RoomDropLiveActivityKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FC381D62F5F980800D6BDBA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FC381E02F5F980800D6BDBA /* RoomDropLiveActivityKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3FC3818B2F5F980700D6BDBA = {
+			isa = PBXGroup;
+			children = (
+				3FC381962F5F980700D6BDBA /* RoomDrop */,
+				3FC381D42F5F980800D6BDBA /* RoomDropHandoffLiveActivity */,
+				3FC382592F610BE300D6BDBA /* Frameworks */,
+				3FC381952F5F980700D6BDBA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3FC381952F5F980700D6BDBA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3FC381942F5F980700D6BDBA /* RoomDrop.app */,
+				3FC381D32F5F980800D6BDBA /* HandoffLiveActivity.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3FC382592F610BE300D6BDBA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3FC381932F5F980700D6BDBA /* RoomDrop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FC381A12F5F980800D6BDBA /* Build configuration list for PBXNativeTarget "RoomDrop" */;
+			buildPhases = (
+				3FC381902F5F980700D6BDBA /* Sources */,
+				3FC381912F5F980700D6BDBA /* Frameworks */,
+				3FC381922F5F980700D6BDBA /* Resources */,
+				3FC381D92F5F980800D6BDBA /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3FC381DB2F5F980800D6BDBA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3FC381962F5F980700D6BDBA /* RoomDrop */,
+			);
+			name = RoomDrop;
+			packageProductDependencies = (
+				3FC381A52F5FB81A00D6BDBA /* FirebaseAuth */,
+				3FC381A72F5FB81A00D6BDBA /* FirebaseCore */,
+				3FC381AB2F5FB81A00D6BDBA /* FirebaseFirestore */,
+				3FC381AD2F5FB81A00D6BDBA /* FirebaseFunctions */,
+				3FC381AF2F5FB81A00D6BDBA /* FirebaseStorage */,
+				3FC381B22F5FB81A00D6BDBA /* FirebaseMessaging */,
+				3FC381B62F5FB81A00D6BDBA /* FirebaseDatabase */,
+				3FC382922F63000000D6BDBA /* Lottie */,
+				3FC383112F64000000D6BDBA /* StripeApplePay */,
+				3FC383142F64000000D6BDBA /* StripePayments */,
+				3FC381D12F5F980800D6BDBA /* RoomDropLiveActivityKit */,
+			);
+			productName = RoomDrop;
+			productReference = 3FC381942F5F980700D6BDBA /* RoomDrop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3FC381D52F5F980800D6BDBA /* HandoffLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FC381DD2F5F980800D6BDBA /* Build configuration list for PBXNativeTarget "HandoffLiveActivity" */;
+			buildPhases = (
+				3FC381D82F5F980800D6BDBA /* Sources */,
+				3FC381D62F5F980800D6BDBA /* Frameworks */,
+				3FC381D72F5F980800D6BDBA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3FC381D42F5F980800D6BDBA /* RoomDropHandoffLiveActivity */,
+			);
+			name = HandoffLiveActivity;
+			packageProductDependencies = (
+				3FC381D22F5F980800D6BDBA /* RoomDropLiveActivityKit */,
+			);
+			productName = HandoffLiveActivity;
+			productReference = 3FC381D32F5F980800D6BDBA /* HandoffLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3FC3818C2F5F980700D6BDBA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					3FC381932F5F980700D6BDBA = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					3FC381D52F5F980800D6BDBA = {
+						CreatedOnToolsVersion = 26.2;
+					};
+				};
+			};
+			buildConfigurationList = 3FC3818F2F5F980700D6BDBA /* Build configuration list for PBXProject "RoomDrop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3FC3818B2F5F980700D6BDBA;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				3FC382912F63000000D6BDBA /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				3FC383102F64000000D6BDBA /* XCRemoteSwiftPackageReference "stripe-ios" */,
+				3FC381D02F5F980800D6BDBA /* XCLocalSwiftPackageReference "Packages/RoomDropLiveActivityKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3FC381952F5F980700D6BDBA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3FC381932F5F980700D6BDBA /* RoomDrop */,
+				3FC381D52F5F980800D6BDBA /* HandoffLiveActivity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3FC381922F5F980700D6BDBA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FC381D72F5F980800D6BDBA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3FC381902F5F980700D6BDBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3FC381D82F5F980800D6BDBA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3FC381DB2F5F980800D6BDBA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FC381D52F5F980800D6BDBA /* HandoffLiveActivity */;
+			targetProxy = 3FC381DC2F5F980800D6BDBA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3FC3819F2F5F980800D6BDBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3FC381A02F5F980800D6BDBA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3FC381A22F5F980800D6BDBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "RoomDrop-Icon";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RoomDrop/RoomDrop.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RoomDrop/URLTypesMerge.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RoomDrop;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "RoomDrop uses the camera to verify runners, photograph deliveries and scan a payout debit card.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "RoomDrop shares your location with the customer while you’re delivering their order.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "RoomDrop may save images to your photo library when you share or export content.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "RoomDrop needs photo library access to choose a profile photo and a picture of your student ID.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.roomdrop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3FC381A32F5F980800D6BDBA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "RoomDrop-Icon";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RoomDrop/RoomDrop.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RoomDrop/URLTypesMerge.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RoomDrop;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "RoomDrop uses the camera to verify runners, photograph deliveries and scan a payout debit card.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "RoomDrop shares your location with the customer while you’re delivering their order.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "RoomDrop may save images to your photo library when you share or export content.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "RoomDrop needs photo library access to choose a profile photo and a picture of your student ID.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.roomdrop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		3FC381E12F5F980800D6BDBA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "HandoffLiveActivity-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = RoomDrop;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.roomdrop.HandoffLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3FC381E22F5F980800D6BDBA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "HandoffLiveActivity-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = RoomDrop;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.roomdrop.HandoffLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3FC3818F2F5F980700D6BDBA /* Build configuration list for PBXProject "RoomDrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FC3819F2F5F980800D6BDBA /* Debug */,
+				3FC381A02F5F980800D6BDBA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FC381A12F5F980800D6BDBA /* Build configuration list for PBXNativeTarget "RoomDrop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FC381A22F5F980800D6BDBA /* Debug */,
+				3FC381A32F5F980800D6BDBA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3FC381DD2F5F980800D6BDBA /* Build configuration list for PBXNativeTarget "HandoffLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FC381E12F5F980800D6BDBA /* Debug */,
+				3FC381E22F5F980800D6BDBA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3FC381D02F5F980800D6BDBA /* XCLocalSwiftPackageReference "Packages/RoomDropLiveActivityKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RoomDropLiveActivityKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.10.0;
+			};
+		};
+		3FC382912F63000000D6BDBA /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.4.0;
+			};
+		};
+		3FC383102F64000000D6BDBA /* XCRemoteSwiftPackageReference "stripe-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stripe/stripe-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 24.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3FC381A52F5FB81A00D6BDBA /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3FC381A72F5FB81A00D6BDBA /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		3FC381AB2F5FB81A00D6BDBA /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		3FC381AD2F5FB81A00D6BDBA /* FirebaseFunctions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFunctions;
+		};
+		3FC381AF2F5FB81A00D6BDBA /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		3FC381B22F5FB81A00D6BDBA /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		3FC381B62F5FB81A00D6BDBA /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381A42F5FB81A00D6BDBA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		3FC381D12F5F980800D6BDBA /* RoomDropLiveActivityKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381D02F5F980800D6BDBA /* XCLocalSwiftPackageReference "Packages/RoomDropLiveActivityKit" */;
+			productName = RoomDropLiveActivityKit;
+		};
+		3FC381D22F5F980800D6BDBA /* RoomDropLiveActivityKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC381D02F5F980800D6BDBA /* XCLocalSwiftPackageReference "Packages/RoomDropLiveActivityKit" */;
+			productName = RoomDropLiveActivityKit;
+		};
+		3FC382922F63000000D6BDBA /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC382912F63000000D6BDBA /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+		3FC383112F64000000D6BDBA /* StripeApplePay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC383102F64000000D6BDBA /* XCRemoteSwiftPackageReference "stripe-ios" */;
+			productName = StripeApplePay;
+		};
+		3FC383142F64000000D6BDBA /* StripePayments */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3FC383102F64000000D6BDBA /* XCRemoteSwiftPackageReference "stripe-ios" */;
+			productName = StripePayments;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3FC3818C2F5F980700D6BDBA /* Project object */;
+}

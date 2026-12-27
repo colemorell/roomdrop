@@ -1,0 +1,9 @@
+node_modules
+dist
+lib
+!**/src/lib
+.next
+vendor
+ios
+*.html
+package-lock.json
