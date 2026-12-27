@@ -7,6 +7,8 @@
 
 <p align="center">Last-mile food delivery for college dorms, from the lobby to your room.</p>
 
+<p align="center"><a href="https://x.com/colefmorell/status/2137188432937881817">Watch the video</a></p>
+
 <p align="center">
   <img src="assets/screenshots/home.png" alt="Home screen" width="23%">
   <img src="assets/screenshots/tracking.png" alt="Tracking a drop" width="23%">
