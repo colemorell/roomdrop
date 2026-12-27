@@ -8,12 +8,6 @@
 <p align="center">Last-mile food delivery for college dorms, from the lobby to your room.</p>
 
 <p align="center">
-  <a href="https://github.com/colemorell/roomdrop/raw/main/assets/roomdrop.mp4"><img src="assets/roomdrop.webp" alt="How RoomDrop worked, in 28 seconds" width="92%"></a>
-  <br>
-  <a href="https://github.com/colemorell/roomdrop/raw/main/assets/roomdrop.mp4">Download with sound</a>
-</p>
-
-<p align="center">
   <img src="assets/screenshots/home.png" alt="Home screen" width="23%">
   <img src="assets/screenshots/tracking.png" alt="Tracking a drop" width="23%">
   <img src="assets/screenshots/runs.png" alt="Runner drop list" width="23%">
