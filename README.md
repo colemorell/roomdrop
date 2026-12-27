@@ -8,7 +8,9 @@
 <p align="center">Last-mile food delivery for college dorms, from the lobby to your room.</p>
 
 <p align="center">
-  <a href="assets/roomdrop.mp4"><img src="assets/video-preview.jpg" alt="Watch the 28-second RoomDrop video" width="92%"></a>
+  <a href="https://github.com/colemorell/roomdrop/raw/main/assets/roomdrop.mp4"><img src="assets/roomdrop.webp" alt="How RoomDrop worked, in 28 seconds" width="92%"></a>
+  <br>
+  <a href="https://github.com/colemorell/roomdrop/raw/main/assets/roomdrop.mp4">Download with sound</a>
 </p>
 
 <p align="center">
